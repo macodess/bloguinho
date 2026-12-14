@@ -1,42 +1,82 @@
+
 {% extends '_base.html' %}
-
-
-
-{# Esse trecho será substituído no template base! #}
 
 {% block content %}
 
 <section>
 
+    <h2>Nossos Trabalhos</h2>
 
+    <p>
+        Conheça algumas das peças artesanais da Manni Artes.
+        Cada bordado é produzido com carinho e atenção aos detalhes.
+    </p>
 
-    <h2>Página inicial</h2>
+    <div class="row g-4">
 
-    <p>Testando o template base com a página inicial...</p>
+        {% for post in posts %}
 
-    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimus sint quas vitae fuga harum, a repellat aut ipsa qui ab perspiciatis cupiditate unde earum? Laudantium sapiente voluptatum assumenda delectus aut?</p>
+        <div class="col-12 col-md-6 col-lg-4">
 
+            <a href="{% url 'post_detail' post.id %}" class="text-decoration-none text-dark">
 
+                <div class="card h-100">
+
+                    <img
+                        src="{{ post.thumbnail }}"
+                        class="card-img-top"
+                        alt="{{ post.title }}"
+                        style="height: 220px; object-fit: cover;"
+                    >
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ post.title }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ post.summary }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <p>Nossos trabalhos estarão disponíveis em breve!</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
 
 </section>
 
 {% endblock %}
 
 
-
-{# Esse trecho será substituído no template base! #}
-
 {% block aside %}
 
 <aside>
 
+    <h3>Sobre a Manni Artes</h3>
 
+    <p>
+        A Manni Artes transforma linhas e tecidos em peças
+        únicas, feitas à mão com carinho e criatividade.
+    </p>
 
-    <h3>Conteúdo complementar</h3>
-
-    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum consequuntur, eaque, ab dolorum odio amet reprehenderit.</p>
-
-
+    <p>
+        Acompanhe nossas novidades e conheça nossos trabalhos
+        pelas redes sociais.
+    </p>
 
 </aside>
 

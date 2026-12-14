@@ -8,9 +8,8 @@ class PostManager(models.Manager):
     # Manager de 'post'
     def get_queryset(self):
         return super().get_queryset().filter(
-            is_deleted=False,                   # Não mostra post se apagado
-            user__is_deleted=False,             # Não mostra post se usuário apagado
-            created_at__lte=timezone.now()      # Não mostra post se do futuro
+            is_deleted=False,
+            created_at__lte=timezone.now()
         )
 
 

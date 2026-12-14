@@ -1,0 +1,47 @@
+
+{% extends '_base.html' %}
+
+{% block content %}
+
+<section class="container">
+
+    <h2>{{ post.title }}</h2>
+
+    <div class="text-center mb-4">
+
+        <img
+            src="{{ post.thumbnail }}"
+            alt="{{ post.title }}"
+            class="img-fluid rounded"
+            style="max-height: 450px; width: 100%; object-fit: contain;"
+        >
+
+    </div>
+
+    <p class="lead">{{ post.summary }}</p>
+
+    <div class="mb-4">
+        {{ post.textbody|linebreaks }}
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+
+        <a
+            href="https://wa.me/5521982007200?text=Olá!%20Tenho%20interesse%20no%20bordado%20{{ post.title|urlencode }}."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-success"
+        >
+            <i class="bi bi-whatsapp"></i>
+            Consultar pelo WhatsApp
+        </a>
+
+        <a href="{% url 'home' %}" class="btn btn-secondary">
+            Voltar aos trabalhos
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
