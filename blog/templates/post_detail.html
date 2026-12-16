@@ -1,6 +1,8 @@
 
 {% extends '_base.html' %}
 
+{% block title %}{{ post.title }} | Manni Artes Atelier{% endblock %}
+
 {% block content %}
 
 <section class="product-detail">
@@ -77,38 +79,48 @@
 
 <section class="other-works">
 
-    <h3>Conheça também</h3>
+    <h3>Outras criações da Manni</h3>
 
     <div class="about-divider"></div>
 
-    {% for other in other_posts %}
-
-    <a
-        href="{% url 'post_detail' other.id %}"
-        class="other-work-link"
-    >
-
-        <div class="other-work-item">
-
-            <img
-                src="{{ other.thumbnail }}"
-                alt="{{ other.title }}"
-                class="other-work-image"
-            >
-
-            <span>{{ other.title }}</span>
-
-        </div>
-
-    </a>
-
-    {% empty %}
-
-    <p class="other-works-empty">
-        Em breve, teremos mais trabalhos para você conhecer!
+    <p class="other-works-intro">
+        Cada peça tem sua própria história.
+        Explore também outros trabalhos do nosso atelier
+        e descubra novas criações feitas à mão.
     </p>
 
-    {% endfor %}
+    <div class="other-works-list">
+
+        {% for other in other_posts %}
+
+        <a
+            href="{% url 'post_detail' other.id %}"
+            class="other-work-link"
+        >
+
+            <div class="other-work-item">
+
+                <img
+                    src="{{ other.thumbnail }}"
+                    alt="{{ other.title }}"
+                    class="other-work-image"
+                >
+
+                <span>{{ other.title }}</span>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p class="other-works-empty">
+            Em breve, teremos mais trabalhos para você conhecer!
+        </p>
+
+        {% endfor %}
+
+    </div>
 
 </section>
 

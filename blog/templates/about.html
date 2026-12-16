@@ -1,0 +1,142 @@
+
+{% extends '_base.html' %}
+
+{% block title %}Sobre a Manni | Manni Artes Atelier{% endblock %}
+
+{% block content %}
+
+<div class="about-page">
+
+    <!-- SOBRE A ARTESÃ -->
+    <section class="about-section">
+
+        <h2>Sobre a artesã</h2>
+
+        <h3>Uma história de afeto, criatividade e dedicação</h3>
+
+        <p>
+            O amor da Sra. Cláudia pelo trabalho manual começou ainda na infância,
+            em um lar onde a criatividade fazia parte do cotidiano. Ela cresceu
+            vendo sua mãe costurar, sua irmã fazer crochê e outros trabalhos
+            manuais, experiências que despertaram nela o gosto por criar e
+            transformar materiais em peças especiais.
+        </p>
+
+        <p>
+            Ao longo da vida, explorou diferentes formas de expressão: costura,
+            crochê, artesanato em papel, confecção de roupas para suas filhas e
+            trabalhos com ornamentação de festas. Sua experiência como professora
+            também contribuiu para desenvolver habilidades que hoje fazem parte
+            de seu processo criativo.
+        </p>
+
+        <p>
+            Em 2019, com a chegada de seu neto, voltou a dedicar um carinho
+            especial à confecção de peças para enxoval de bebê. Criar cada detalhe
+            proporcionava a ela uma alegria imensa.
+        </p>
+
+        <p>
+            Durante a pandemia, em 2020, começou a produzir máscaras para venda.
+            Foi nesse momento que o artesanato, que sempre esteve presente em sua
+            vida, começou a ganhar novos caminhos. Buscou cursos, aperfeiçoou
+            técnicas e ampliou seus conhecimentos em costura, bolsas, nécessaires
+            e artigos personalizados.
+        </p>
+
+        <p>
+            Assim nasceu o caminho que a trouxe até aqui: transformar uma paixão
+            de toda a vida em um trabalho feito com propósito, dedicação e muito
+            carinho.
+        </p>
+
+        <p>
+            Hoje, à frente do Manni Artes Atelier, a Sra. Cláudia segue criando
+            peças que unem beleza, funcionalidade e afeto, sempre acreditando
+            que cada detalhe feito à mão carrega um pouco de quem o criou.
+        </p>
+
+    </section>
+
+    <hr class="about-divider">
+
+    <!-- SOBRE O ATELIÊ -->
+    <section class="about-section">
+
+        <h2>Sobre o ateliê</h2>
+
+        <h3>Criar com carinho. Produzir com propósito.</h3>
+
+        <p>
+            O Manni Artes Atelier nasceu do amor pelo artesanato e da vontade de
+            transformar criatividade em peças especiais.
+        </p>
+
+        <p>
+            Com raízes em uma história familiar de trabalhos manuais e uma
+            trajetória construída com dedicação e aprendizado constante, o
+            atelier é hoje dedicado à criação de enxovais funcionais para bebês,
+            bolsas, nécessaires e presentes personalizados.
+        </p>
+
+        <p>
+            Cada peça é desenvolvida com atenção aos detalhes, cuidado na escolha
+            dos materiais e o compromisso de oferecer produtos que unam beleza,
+            praticidade e qualidade.
+        </p>
+
+        <p>
+            Mais do que produzir peças artesanais, o atelier busca fazer parte
+            de momentos especiais, oferecendo produtos que acolhem, facilitam o
+            dia a dia e expressam carinho em cada detalhe.
+        </p>
+
+        <div class="about-closing">
+            <p>
+                Manni Artes Atelier — peças feitas com cuidado, pensadas para
+                acolher e criadas para encantar.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block aside %}
+
+<section class="about-aside">
+
+    <h3>Além da história, conheça nossas criações</h3>
+
+    <div class="about-divider"></div>
+
+    <p>
+        Cada peça da Manni Artes é resultado de uma trajetória
+        construída com criatividade, dedicação e amor pelo
+        trabalho manual.
+    </p>
+
+    <p>
+        De enxovais a acessórios e presentes personalizados,
+        nossas criações reúnem beleza, funcionalidade e cuidado
+        em cada detalhe.
+    </p>
+
+    <p>
+        Que tal conhecer algumas dessas peças?
+    </p>
+
+    <a href="{% url 'home' %}"
+       class="work-read-more text-decoration-none">
+
+        Conheça nossos trabalhos
+        <i class="bi bi-arrow-right"></i>
+
+    </a>
+
+</section>
+
+{% endblock %}

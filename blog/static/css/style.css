@@ -336,16 +336,20 @@ a {
 .footer-top h5 {
     font-size: 1rem;
     margin-bottom: 1rem;
-    text-align: center;
+    text-align: left;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* REDES SOCIAIS */
-.footer-social-links {
+/* REDES SOCIAIS E ACESSO RÁPIDO */
+.footer-social-links,
+.footer-quick-links {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.45rem;
-    width: max-content;
+    width: 160px;
     margin: 0 auto;
 }
 
@@ -362,19 +366,12 @@ a {
     color: var(--rose);
 }
 
-/* ACESSO RÁPIDO */
-.footer-quick-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-    width: max-content;
-    margin: 0 auto;
-}
-
 .footer-social-links i,
 .footer-quick-links i {
+    display: inline-block;
+    width: 20px;
     margin-right: 0.4rem;
+    text-align: center;
 }
 
 /* PARTE INFERIOR */
@@ -396,6 +393,25 @@ a {
 .copyright {
     font-size: 0.8rem;
     text-align: center;
+}
+
+/* CRÉDITO DE DESENVOLVIMENTO */
+.developer-credit {
+    margin-top: 0.1rem;
+    font-size: 0.78rem;
+    font-weight: normal;
+    color: rgba(251, 245, 239, 0.40);
+}
+
+.developer-credit a {
+    color: inherit;
+    text-decoration: none;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.developer-credit a:hover {
+    color: var(--bege);
 }
 
 /* ========================================
@@ -803,4 +819,3 @@ a {
         font-size: 1.25rem;
     }
 }
-

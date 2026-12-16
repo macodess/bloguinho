@@ -1,0 +1,159 @@
+
+{% extends '_base.html' %}
+
+{% block title %}Busca | Manni Artes Atelier{% endblock %}
+
+{% block content %}
+
+<section class="home-intro">
+
+    <h2>Resultados da busca</h2>
+
+    {% if query %}
+
+        <p class="home-description">
+            Você pesquisou por:
+            <strong>{{ query }}</strong>
+        </p>
+
+    {% else %}
+
+        <p class="home-description">
+            Digite o nome de uma peça ou uma palavra
+            relacionada ao trabalho que deseja encontrar.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% if query %}
+
+    {% if posts %}
+
+        <section class="works-gallery">
+
+            <div class="row g-4">
+
+                {% for post in posts %}
+
+                    <div class="col-12 col-md-6 col-lg-4">
+
+                        <a
+                            href="{% url 'post_detail' post.id %}"
+                            class="work-link text-decoration-none"
+                        >
+
+                            <article class="card work-card h-100">
+
+                                <div class="work-image-container">
+
+                                    <img
+                                        src="{{ post.thumbnail }}"
+                                        class="card-img-top work-image"
+                                        alt="{{ post.title }}"
+                                    >
+
+                                </div>
+
+                                <div class="card-body">
+
+                                    <h5 class="card-title">
+                                        {{ post.title }}
+                                    </h5>
+
+                                    <p class="card-text">
+                                        {{ post.summary }}
+                                    </p>
+
+                                    <span class="work-read-more">
+                                        Conheça a peça
+                                        <i class="bi bi-arrow-right"></i>
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <div class="empty-works">
+
+            <p>
+                Não encontramos trabalhos com esse termo.
+            </p>
+
+            <p>
+                Experimente pesquisar por outra palavra.
+            </p>
+
+            <a href="{% url 'home' %}" class="work-read-more text-decoration-none">
+                <i class="bi bi-arrow-left"></i>
+                Voltar aos trabalhos
+            </a>
+
+        </div>
+
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block aside %}
+
+<section class="about-manni">
+
+    <h3>Conheça a Manni Artes</h3>
+
+    <div class="about-divider"></div>
+
+    <p>
+        Nosso atelier transforma criatividade em peças
+        artesanais feitas com dedicação e carinho.
+    </p>
+
+    <p>
+        Trabalhamos com enxovais, bordados, acessórios
+        e presentes personalizados, sempre com atenção
+        a cada detalhe.
+    </p>
+
+    <a
+        href="{% url 'home' %}"
+        class="work-read-more text-decoration-none"
+    >
+        Conheça nossos trabalhos
+        <i class="bi bi-arrow-right"></i>
+    </a>
+
+    <div class="about-divider"></div>
+
+    <p>
+        Tem uma ideia especial em mente?
+        Entre em contato e converse conosco sobre
+        sua peça personalizada.
+    </p>
+
+    <a
+        href="{% url 'contacts' %}"
+        class="work-read-more text-decoration-none"
+    >
+        Fale com a Manni
+        <i class="bi bi-arrow-right"></i>
+    </a>
+
+</section>
+
+{% endblock %}
