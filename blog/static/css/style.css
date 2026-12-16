@@ -6,12 +6,13 @@
 
 /* PALETA DE CORES */
 :root {
-    --creme: #F8F3EA;
-    --bege: #E9DDCC;
-    --verde-salvia: #A3A18A;
-    --marrom: #654B3D;
-    --rose: #C98278;
-    --branco: #FFFDF9;
+    --creme: #FBF5EF;
+    --bege: #F2E3D8;
+    --verde-salvia: #A6A184;
+    --marrom: #494431;
+    --rose: #D98E87;
+    --rose-claro: #F2DEDA;
+    --branco: #FFFAF6;
 }
 
 /* CONFIGURAÇÕES GERAIS */
@@ -41,13 +42,6 @@ a {
     line-height: 1.1;
 }
 
-.main-navbar .navbar-brand span {
-    font-size: 0.65rem;
-    letter-spacing: 4px;
-    text-align: center;
-    margin-top: 4px;
-}
-
 .main-navbar .navbar-brand:hover {
     color: var(--bege);
 }
@@ -69,12 +63,12 @@ a {
 }
 
 .main-navbar .navbar-toggler:focus {
-    box-shadow: 0 0 0 0.15rem rgba(233, 221, 204, 0.35);
+    box-shadow: 0 0 0 0.15rem rgba(217, 142, 135, 0.25);
 }
 
 /* CAMPO DE BUSCA */
 .search-button {
-    background-color: var(--verde-salvia);
+    background-color: var(--rose-claro);
     color: var(--marrom);
     border: none;
 }
@@ -99,25 +93,24 @@ a {
     margin-bottom: 0.5rem;
 }
 
-/* LINHA ENTRE MANNI ARTES E ATELIER */
-.header-divider {
+/* LOGO MANNI ARTES */
+.manni-logo {
+    display: block;
     width: 100%;
-    max-width: 310px;
-    height: 1px;
-    background-color: var(--marrom);
-    margin: 1rem auto;
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto;
 }
 
-.header-content p {
-    font-size: 0.9rem;
-    letter-spacing: 6px;
-    margin-bottom: 1rem;
-}
-
+/* FRASE ABAIXO DA LOGO */
 .header-description {
+    font-family: 'Montserrat', sans-serif;
     color: var(--marrom);
-    font-size: 0.95rem;
-    font-style: italic;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    margin: 0.5rem 0 0;
 }
 
 /* ÁREA PRINCIPAL */
@@ -127,24 +120,165 @@ a {
 }
 
 .main-article-section {
-    background-color: var(--branco);
+    background-color: var(--creme);
     border-radius: 8px 8px 0 0;
     min-width: 0;
 }
 
+/* ASIDE EM ROSÉ CLARO */
 .main-aside {
-    background-color: var(--verde-salvia);
+    background-color: var(--rose-claro);
     color: var(--marrom);
     border-radius: 0 0 8px 8px;
 }
 
-/* TÍTULOS */
+/* TÍTULOS GERAIS */
 .main-article-section h2,
 .main-aside h3 {
     color: var(--marrom);
 }
 
-/* RODAPÉ */
+/* ========================================
+   PÁGINA INICIAL
+======================================== */
+
+/* APRESENTAÇÃO DOS TRABALHOS */
+.home-intro {
+    margin-bottom: 2rem;
+}
+
+.home-intro h2 {
+    font-size: 1.8rem;
+    font-weight: normal;
+    margin-bottom: 1rem;
+}
+
+.home-description {
+    color: var(--marrom);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 750px;
+    margin-bottom: 0;
+}
+
+/* GALERIA */
+.works-gallery {
+    margin-top: 1.5rem;
+}
+
+/* LINK DOS CARDS */
+.work-link {
+    display: block;
+    height: 100%;
+    color: var(--marrom);
+}
+
+/* CARD */
+.work-card {
+    background-color: var(--branco);
+    border: 1px solid var(--bege);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(73, 68, 49, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(73, 68, 49, 0.12);
+}
+
+/* IMAGENS DOS TRABALHOS */
+.work-image-container {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--bege);
+}
+
+.work-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.work-card:hover .work-image {
+    transform: scale(1.04);
+}
+
+/* CONTEÚDO DOS CARDS */
+.work-card .card-body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.work-card .card-title {
+    color: var(--marrom);
+    font-size: 1.15rem;
+    font-weight: normal;
+    margin-bottom: 0.7rem;
+}
+
+.work-card .card-text {
+    color: #756C5D;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+/* LINK PARA CONHECER A PEÇA */
+.work-read-more {
+    color: var(--rose);
+    font-size: 0.85rem;
+    margin-top: auto;
+    letter-spacing: 0.3px;
+}
+
+.work-read-more i {
+    margin-left: 4px;
+    transition: margin-left 0.3s ease;
+}
+
+.work-card:hover .work-read-more i {
+    margin-left: 9px;
+}
+
+/* MENSAGEM QUANDO NÃO HÁ TRABALHOS */
+.empty-works {
+    color: var(--marrom);
+    background-color: var(--bege);
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* SOBRE A MANNI */
+.about-manni h3 {
+    font-size: 1.35rem;
+    font-weight: normal;
+    margin-bottom: 0.8rem;
+}
+
+.about-divider {
+    width: 55px;
+    height: 1px;
+    background-color: var(--rose);
+    margin-bottom: 1.2rem;
+}
+
+.about-manni p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
 .site-footer {
     background-color: var(--marrom);
     color: var(--creme);
@@ -183,7 +317,7 @@ a {
 .footer-bottom {
     min-height: 55px;
     padding: 0.5rem 0;
-    border-color: rgba(248, 243, 234, 0.25) !important;
+    border-color: rgba(251, 245, 239, 0.25) !important;
 }
 
 .footer-bottom a {
@@ -200,7 +334,10 @@ a {
     text-align: center;
 }
 
-/* RESPONSIVIDADE */
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
 @media (min-width: 768px) {
 
     .main-article-section {
@@ -222,8 +359,16 @@ a {
         padding: 2.5rem 1rem 2rem;
     }
 
-    .header-divider {
-        max-width: 100%;
+    .manni-logo {
+        max-width: 300px;
+    }
+
+    .home-intro h2 {
+        font-size: 1.55rem;
+    }
+
+    .work-card .card-body {
+        padding: 1rem;
     }
 
     .footer-bottom {
@@ -234,6 +379,18 @@ a {
     .copyright {
         width: 100%;
         order: 2;
+    }
+
+}
+
+/* REDUZ MOVIMENTOS PARA QUEM PREFERE MENOS ANIMAÇÕES */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 
 }

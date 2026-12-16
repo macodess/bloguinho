@@ -3,14 +3,19 @@
 
 {% block content %}
 
-<section>
+<section class="home-intro">
 
     <h2>Nossos Trabalhos</h2>
 
-    <p>
+    <p class="home-description">
         Conheça algumas das peças artesanais da Manni Artes.
-        Cada bordado é produzido com carinho e atenção aos detalhes.
+        Cada bordado é produzido com carinho, dedicação
+        e atenção a cada detalhe.
     </p>
+
+</section>
+
+<section class="works-gallery">
 
     <div class="row g-4">
 
@@ -18,16 +23,20 @@
 
         <div class="col-12 col-md-6 col-lg-4">
 
-            <a href="{% url 'post_detail' post.id %}" class="text-decoration-none text-dark">
+            <a href="{% url 'post_detail' post.id %}"
+               class="work-link text-decoration-none">
 
-                <div class="card h-100">
+                <article class="card work-card h-100">
 
-                    <img
-                        src="{{ post.thumbnail }}"
-                        class="card-img-top"
-                        alt="{{ post.title }}"
-                        style="height: 220px; object-fit: cover;"
-                    >
+                    <div class="work-image-container">
+
+                        <img
+                            src="{{ post.thumbnail }}"
+                            class="card-img-top work-image"
+                            alt="{{ post.title }}"
+                        >
+
+                    </div>
 
                     <div class="card-body">
 
@@ -39,9 +48,14 @@
                             {{ post.summary }}
                         </p>
 
+                        <span class="work-read-more">
+                            Conheça a peça
+                            <i class="bi bi-arrow-right"></i>
+                        </span>
+
                     </div>
 
-                </div>
+                </article>
 
             </a>
 
@@ -50,7 +64,11 @@
         {% empty %}
 
         <div class="col-12">
-            <p>Nossos trabalhos estarão disponíveis em breve!</p>
+
+            <p class="empty-works">
+                Nossos trabalhos estarão disponíveis em breve!
+            </p>
+
         </div>
 
         {% endfor %}
@@ -64,9 +82,11 @@
 
 {% block aside %}
 
-<aside>
+<section class="about-manni">
 
     <h3>Sobre a Manni Artes</h3>
+
+    <div class="about-divider"></div>
 
     <p>
         A Manni Artes transforma linhas e tecidos em peças
@@ -74,10 +94,15 @@
     </p>
 
     <p>
+        Cada criação é pensada para acolher momentos especiais
+        e tornar lembranças ainda mais bonitas.
+    </p>
+
+    <p>
         Acompanhe nossas novidades e conheça nossos trabalhos
         pelas redes sociais.
     </p>
 
-</aside>
+</section>
 
 {% endblock %}

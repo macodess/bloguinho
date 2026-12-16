@@ -3,42 +3,79 @@
 
 {% block content %}
 
-<section class="container">
+<section class="product-detail">
 
-    <h2>{{ post.title }}</h2>
+    <div class="row g-4 align-items-start">
 
-    <div class="text-center mb-4">
+        <!-- IMAGEM DO TRABALHO -->
+        <div class="col-12 col-md-6">
 
-        <img
-            src="{{ post.thumbnail }}"
-            alt="{{ post.title }}"
-            class="img-fluid rounded"
-            style="max-height: 450px; width: 100%; object-fit: contain;"
-        >
+            <div
+                class="product-image-container text-center p-3 rounded"
+                style="background-color: var(--creme);"
+            >
 
-    </div>
+                <img
+                    src="{{ post.thumbnail }}"
+                    alt="{{ post.title }}"
+                    class="img-fluid"
+                    style="width: 100%; max-height: 520px; object-fit: contain;"
+                >
 
-    <p class="lead">{{ post.summary }}</p>
+            </div>
 
-    <div class="mb-4">
-        {{ post.textbody|linebreaks }}
-    </div>
+        </div>
 
-    <div class="d-flex flex-wrap gap-2">
+        <!-- INFORMAÇÕES DO TRABALHO -->
+        <div class="col-12 col-md-6">
 
-        <a
-            href="https://wa.me/5521982007200?text=Olá!%20Tenho%20interesse%20no%20bordado%20{{ post.title|urlencode }}."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-success"
-        >
-            <i class="bi bi-whatsapp"></i>
-            Consultar pelo WhatsApp
-        </a>
+            <div class="product-information">
 
-        <a href="{% url 'home' %}" class="btn btn-secondary">
-            Voltar aos trabalhos
-        </a>
+                <h2 class="mb-3">
+                    {{ post.title }}
+                </h2>
+
+                <div
+                    class="about-divider mb-4"
+                    style="width: 65px;"
+                ></div>
+
+                <p class="lead mb-4">
+                    {{ post.summary }}
+                </p>
+
+                <div class="product-description mb-4">
+                    {{ post.textbody|linebreaks }}
+                </div>
+
+                <!-- BOTÕES DE CONTATO -->
+                <div class="d-flex flex-column gap-3">
+
+                    <a
+                        href="https://wa.me/5521982007200?text=Olá!%20Tenho%20interesse%20no%20bordado%20{{ post.title|urlencode }}."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn"
+                        style="background-color: var(--verde-salvia); color: var(--marrom);"
+                    >
+                        <i class="bi bi-whatsapp"></i>
+                        Consultar pelo WhatsApp
+                    </a>
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="btn"
+                        style="background-color: var(--bege); color: var(--marrom);"
+                    >
+                        <i class="bi bi-arrow-left"></i>
+                        Voltar aos trabalhos
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 

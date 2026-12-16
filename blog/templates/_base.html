@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -25,7 +26,6 @@
 
             <a class="navbar-brand" href="{% url 'home' %}">
                 Manni Artes
-                <span>ATELIER</span>
             </a>
 
             <button
@@ -70,6 +70,7 @@
 
                 </ul>
 
+                <!-- BUSCA -->
                 <form class="d-flex ms-md-3 mt-3 mt-md-0" role="search">
                     <div class="input-group">
 
@@ -91,20 +92,20 @@
         </div>
     </nav>
 
-    <!-- CABEÇALHO -->
+    <!-- CABEÇALHO COM A LOGO -->
     <header class="container site-header text-center">
 
         <div class="header-content">
 
-            <h1>Manni Artes</h1>
+            <img
+                src="{% static 'images/manni_artes_logo.png' %}"
+                alt="Manni Artes Atelier"
+                class="img-fluid manni-logo"
+            >
 
-            <div class="header-divider"></div>
-
-            <p>ATELIER</p>
-
-            <span class="header-description">
-                Feitas à mão para acolher momentos especiais
-            </span>
+            <p class="header-description">
+                
+            </p>
 
         </div>
 
