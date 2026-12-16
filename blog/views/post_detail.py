@@ -11,8 +11,15 @@ def post_detail(request, id):
         is_active=True
     )
 
+    other_posts = Post.objects.filter(
+        is_active=True
+    ).exclude(
+        id=post.id
+    ).order_by('-created_at')[:4]
+
     context = {
         'post': post,
+        'other_posts': other_posts,
         'page_title': post.title,
     }
 

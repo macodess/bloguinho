@@ -10,18 +10,12 @@
         <!-- IMAGEM DO TRABALHO -->
         <div class="col-12 col-md-6">
 
-            <div
-                class="product-image-container text-center p-3 rounded"
-                style="background-color: var(--creme);"
-            >
-
+            <div class="product-image-container">
                 <img
                     src="{{ post.thumbnail }}"
                     alt="{{ post.title }}"
-                    class="img-fluid"
-                    style="width: 100%; max-height: 520px; object-fit: contain;"
+                    class="product-image"
                 >
-
             </div>
 
         </div>
@@ -31,32 +25,28 @@
 
             <div class="product-information">
 
-                <h2 class="mb-3">
+                <h2 class="product-title">
                     {{ post.title }}
                 </h2>
 
-                <div
-                    class="about-divider mb-4"
-                    style="width: 65px;"
-                ></div>
+                <div class="about-divider product-divider"></div>
 
-                <p class="lead mb-4">
+                <p class="product-summary">
                     {{ post.summary }}
                 </p>
 
-                <div class="product-description mb-4">
+                <div class="product-description">
                     {{ post.textbody|linebreaks }}
                 </div>
 
                 <!-- BOTÕES DE CONTATO -->
-                <div class="d-flex flex-column gap-3">
+                <div class="product-actions">
 
                     <a
-                        href="https://wa.me/5521982007200?text=Olá!%20Tenho%20interesse%20no%20bordado%20{{ post.title|urlencode }}."
+                        href="https://wa.me/5521982007200?text=Olá!%20Tenho%20interesse%20na%20peça%20{{ post.title|urlencode }}."
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn"
-                        style="background-color: var(--verde-salvia); color: var(--marrom);"
+                        class="btn product-whatsapp"
                     >
                         <i class="bi bi-whatsapp"></i>
                         Consultar pelo WhatsApp
@@ -64,8 +54,7 @@
 
                     <a
                         href="{% url 'home' %}"
-                        class="btn"
-                        style="background-color: var(--bege); color: var(--marrom);"
+                        class="btn product-back"
                     >
                         <i class="bi bi-arrow-left"></i>
                         Voltar aos trabalhos
@@ -78,6 +67,48 @@
         </div>
 
     </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block aside %}
+
+<section class="other-works">
+
+    <h3>Conheça também</h3>
+
+    <div class="about-divider"></div>
+
+    {% for other in other_posts %}
+
+    <a
+        href="{% url 'post_detail' other.id %}"
+        class="other-work-link"
+    >
+
+        <div class="other-work-item">
+
+            <img
+                src="{{ other.thumbnail }}"
+                alt="{{ other.title }}"
+                class="other-work-image"
+            >
+
+            <span>{{ other.title }}</span>
+
+        </div>
+
+    </a>
+
+    {% empty %}
+
+    <p class="other-works-empty">
+        Em breve, teremos mais trabalhos para você conhecer!
+    </p>
+
+    {% endfor %}
 
 </section>
 

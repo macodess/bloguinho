@@ -9,9 +9,17 @@
 
     <meta name="description" content="Manni Artes Atelier - Peças artesanais, bordados personalizados e enxoval funcional feitos com carinho.">
 
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="{% static 'images/manni_artes_favicon_preto.png' %}">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- Fonte da frase abaixo da logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
@@ -21,11 +29,17 @@
 <body data-bs-theme="light" class="min-vh-100 d-flex flex-column">
 
     <!-- MENU PRINCIPAL -->
-    <nav class="navbar navbar-expand-md fixed-top main-navbar">
+    <nav class="navbar navbar-expand-lg main-navbar" data-bs-theme="dark">
         <div class="container">
 
             <a class="navbar-brand" href="{% url 'home' %}">
-                Manni Artes
+                <span class="brand-name">Manni Artes</span>
+
+                <span class="brand-subtitle">
+                    <span class="brand-line"></span>
+                    <span class="brand-atelier">ATELIER</span>
+                    <span class="brand-line"></span>
+                </span>
             </a>
 
             <button
@@ -42,13 +56,7 @@
 
             <div class="collapse navbar-collapse" id="mynavbar">
 
-                <ul class="navbar-nav ms-auto align-items-md-center">
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'home' %}">
-                            Início
-                        </a>
-                    </li>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
 
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'home' %}#content">
@@ -71,7 +79,7 @@
                 </ul>
 
                 <!-- BUSCA -->
-                <form class="d-flex ms-md-3 mt-3 mt-md-0" role="search">
+                <form class="d-flex navbar-search ms-lg-3 mt-3 mt-lg-0" role="search">
                     <div class="input-group">
 
                         <input
@@ -104,7 +112,7 @@
             >
 
             <p class="header-description">
-                
+                Feitas à mão para acolher momentos especiais
             </p>
 
         </div>
@@ -115,15 +123,11 @@
     <main class="container main-content d-flex flex-column flex-md-row flex-grow-1 p-0">
 
         <section class="main-article-section p-3 flex-fill" id="content">
-
             {% block content %}{% endblock %}
-
         </section>
 
         <aside class="main-aside p-3" id="about_author">
-
             {% block aside %}{% endblock %}
-
         </aside>
 
     </main>
@@ -133,6 +137,7 @@
 
         <div class="footer-top row">
 
+            <!-- REDES SOCIAIS -->
             <div class="col-12 col-md-6 p-3">
 
                 <h5>Conecte-se com a Manni</h5>
@@ -164,11 +169,12 @@
 
             </div>
 
+            <!-- ACESSO RÁPIDO -->
             <div class="col-12 col-md-6 p-3">
 
                 <h5>Acesso rápido</h5>
 
-                <nav class="footer-social-links">
+                <nav class="footer-quick-links">
 
                     <a href="{% url 'home' %}">
                         <i class="bi bi-house"></i>
@@ -186,6 +192,7 @@
 
         </div>
 
+        <!-- PARTE INFERIOR -->
         <div class="footer-bottom d-flex flex-wrap align-items-center justify-content-between border-top">
 
             <a href="{% url 'home' %}" aria-label="Página inicial">
